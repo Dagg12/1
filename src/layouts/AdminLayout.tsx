@@ -28,7 +28,7 @@ export default function AdminLayout() {
       <aside className={`fixed inset-y-0 left-0 z-50 flex w-[270px] flex-col bg-[#171817] text-white transition-transform lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
         <div className="flex items-center justify-between border-b border-white/10 px-6 py-5">
           <Link to="/admin" className="flex items-center gap-3" onClick={() => setSidebarOpen(false)}>
-            <img src="/logo/icon.svg" alt="" className="h-10 w-10" />
+            <img src={`${import.meta.env.BASE_URL}logo/icon.svg`} alt="" className="h-10 w-10" />
             <span><span className="block font-display text-lg font-bold">Asante Eatery</span><span className="mt-0.5 block text-[10px] font-semibold uppercase tracking-[.15em] text-brand-gold">Management</span></span>
           </Link>
           <button onClick={() => setSidebarOpen(false)} aria-label="Close navigation" className="grid h-9 w-9 place-items-center rounded-lg text-white/60 hover:bg-white/10 lg:hidden"><X className="h-5 w-5" /></button>
