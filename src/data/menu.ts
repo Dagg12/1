@@ -13,9 +13,17 @@ export function resolveMenuImage(image: string): string {
   const value = (image || '').trim();
   if (!value) return `${import.meta.env.BASE_URL}images/food/dish-2.png`;
   if (/^(https?:|data:|blob:)/i.test(value)) return value;
-  const clean = value.replace(/^[/]+/, '').replace(/^public[/]+/, '');
+
   const base = import.meta.env.BASE_URL;
-  return clean.startsWith(base) ? clean : `${base}${clean}`;
+  const basePath = base.replace(/^\/+|\/+$/g, '');
+  let clean = value.replace(/^\/+/, '').replace(/^public\/+/, '');
+
+  // Keep paths that already include this Vite base path from being prefixed twice.
+  if (basePath && (clean === basePath || clean.startsWith(`${basePath}/`))) {
+    return `/${clean}`;
+  }
+
+  return `${base}${clean}`;
 }
 
 export function formatPrice(price: number): string {
