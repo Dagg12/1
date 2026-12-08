@@ -25,7 +25,7 @@ export default function CustomerLayout() {
       <header className="sticky top-0 z-50 border-b border-gray-100 bg-white/95 shadow-sm backdrop-blur">
         <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between gap-5 px-4 sm:px-8">
           <Link to="/" className="flex shrink-0 items-center gap-3" aria-label="Asante Eatery home">
-            <img src="/logo/icon.svg" alt="" className="h-11 w-11" />
+            <img src={`${import.meta.env.BASE_URL}logo/icon.svg`} alt="" className="h-11 w-11" />
             <span>
               <span className="block font-display text-lg font-bold leading-tight text-brand-charcoal">Asante Eatery</span>
               <span className="mt-0.5 hidden text-[10px] font-semibold uppercase tracking-[.16em] text-brand-orange sm:block">Saucy. Cheesy. Irresistible.</span>
@@ -83,7 +83,7 @@ export default function CustomerLayout() {
         <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:px-8 md:grid-cols-[1.3fr_.8fr_1fr]">
           <div>
             <Link to="/" className="inline-flex items-center gap-3">
-              <img src="/logo/icon.svg" alt="" className="h-10 w-10" />
+              <img src={`${import.meta.env.BASE_URL}logo/icon.svg`} alt="" className="h-10 w-10" />
               <span className="font-display text-xl font-bold">Asante Eatery</span>
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-6 text-white/65">Seafood feasts, comfort-food favourites and local hospitality, prepared fresh in the Vaal.</p>
