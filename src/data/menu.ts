@@ -13,7 +13,7 @@ export function resolveMenuImage(image: string): string {
   const value = (image || '').trim();
   if (!value) return `${import.meta.env.BASE_URL}images/food/dish-2.png`;
   if (/^(https?:|data:|blob:)/i.test(value)) return value;
-  const clean = value.replace(/^\\/+/, '').replace(/^public\\//, '');
+  const clean = value.replace(/^[/]+/, '').replace(/^public[/]+/, '');
   const base = import.meta.env.BASE_URL;
   return clean.startsWith(base) ? clean : `${base}${clean}`;
 }
