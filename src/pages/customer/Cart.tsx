@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useCart } from '../../contexts/CartContext';
 import { Trash2, Plus, Minus, ShoppingBag } from 'lucide-react';
-import { formatPrice } from '../../data/menu';
+import { formatPrice, resolveMenuImage } from '../../data/menu';
 
 export default function Cart() {
   const { items, updateQuantity, removeItem, subtotal } = useCart();
@@ -25,7 +25,7 @@ export default function Cart() {
       <div className="bg-white rounded-2xl shadow-sm overflow-hidden">
         {items.map(({ item, quantity }) => (
           <div key={item.id} className="flex gap-4 p-4 border-b last:border-0">
-            <img src={item.image} alt={item.name} className="w-20 h-20 rounded-lg object-cover" />
+            <img src={resolveMenuImage(item.image)} alt={item.name} className="w-20 h-20 rounded-lg object-cover" />
             <div className="flex-1">
               <h3 className="font-semibold">{item.name}</h3>
               <p className="text-sm text-gray-500">{formatPrice(item.price)} each</p>
