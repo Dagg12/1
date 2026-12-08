@@ -39,7 +39,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const stored = localStorage.getItem('asante_user');
     if (stored) {
       try {
-        setUser(JSON.parse(stored));
+        const parsed: unknown = JSON.parse(stored);
+      if (parsed && typeof parsed === 'object') {
+        const candidate = parsed as User;
+        if (typeof candidate.id === 'string' && typeof candidate.email === 'string' &&
+            typeof candidate.name === 'string' && ['customer', 'driver', 'admin'].includes(candidate.role)) {
+          setUser(candidate);
+        } else {
+          localStorage.removeItem('asante_user');
+        }
+      } else {
+        localStorage.removeItem('asante_user');
+      }
       } catch {}
     }
     setLoading(false);
