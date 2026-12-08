@@ -20,7 +20,7 @@ export default function DriverLayout() {
     <div className="flex min-h-screen flex-col bg-[#f5f5f3]">
       <header className="bg-[#171817] text-white">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-8">
-          <Link to="/driver" className="flex items-center gap-3"><img src="/logo/icon.svg" alt="" className="h-10 w-10" /><span><span className="block font-display text-lg font-bold">Asante Eatery</span><span className="text-xs text-white/55">Driver workspace</span></span></Link>
+          <Link to="/driver" className="flex items-center gap-3"><img src={`${import.meta.env.BASE_URL}logo/icon.svg`} alt="" className="h-10 w-10" /><span><span className="block font-display text-lg font-bold">Asante Eatery</span><span className="text-xs text-white/55">Driver workspace</span></span></Link>
           <div className="flex items-center gap-4 text-sm">
             <span className="hidden text-white/75 sm:inline">{user.name}</span>
             <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold"><span className={`h-2 w-2 rounded-full ${driverOnline ? 'bg-green-400' : 'bg-gray-400'}`} />{driverOnline ? 'Online' : 'Offline'}</span>
