@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import { ArrowRight, BadgeCheck, Clock3, MapPin, Plus, ShieldCheck, Star, Truck } from 'lucide-react';
 import { useCatalog } from '../../contexts/CatalogContext';
+import { resolveMenuImage } from '../../data/menu';
 import { useCart } from '../../contexts/CartContext';
 
 const categories = [
