@@ -25,7 +25,7 @@ export default function Home() {
     <div className="bg-[#fbf8f3] text-brand-charcoal">
       <section className="relative isolate overflow-hidden bg-[#171817] text-white">
         <div className="absolute inset-0 -z-10">
-          <img src="/images/food/dish-hero.png" alt="" className="h-full w-full object-cover opacity-35" />
+          <img src={`${import.meta.env.BASE_URL}images/food/dish-hero.png`} alt="" className="h-full w-full object-cover opacity-35" />
           <div className="absolute inset-0 bg-gradient-to-r from-[#101110] via-[#101110]/90 to-[#101110]/30" />
         </div>
         <div className="mx-auto grid min-h-[570px] max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 lg:grid-cols-[1.05fr_.95fr] lg:py-20">
@@ -56,7 +56,7 @@ export default function Home() {
           </div>
           <div className="relative mx-auto w-full max-w-lg">
             <div className="absolute -inset-4 rounded-[2rem] border border-white/15" />
-            <img src="/images/food/prawn-mac-n-cheese.png" alt="Creamy Asante prawn mac and cheese" className="relative aspect-[4/3] w-full rounded-[1.7rem] object-cover shadow-2xl" />
+            <img src={`${import.meta.env.BASE_URL}images/food/prawn-mac-n-cheese.png`} alt="Creamy Asante prawn mac and cheese" className="relative aspect-[4/3] w-full rounded-[1.7rem] object-cover shadow-2xl" />
             <div className="absolute -bottom-5 left-5 right-5 flex items-center justify-between rounded-2xl bg-white p-4 text-brand-charcoal shadow-xl sm:left-8 sm:right-8">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[.16em] text-brand-orange">Asante favourite</p>
