@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
-import { menuItems } from '../data/menu';
+import { menuItems, resolveMenuImage } from '../data/menu';
 import type { MenuItem } from '../data/menu';
 
 interface CatalogContextValue {
@@ -16,7 +16,7 @@ const CATALOG_KEY = 'asante_catalog';
 function readItems(): MenuItem[] {
   try {
     const saved = localStorage.getItem(CATALOG_KEY);
-    return saved ? JSON.parse(saved) as MenuItem[] : menuItems;
+    return saved ? (JSON.parse(saved) as MenuItem[]).map(item => ({ ...item, image: resolveMenuImage(item.image) })) : menuItems;
   } catch (error) {
     console.error('Could not read the saved demo menu; loading the starter menu instead.', error);
     return menuItems;
