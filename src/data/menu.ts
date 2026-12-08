@@ -9,6 +9,15 @@ export interface MenuItem {
   featured: boolean;
 }
 
+export function resolveMenuImage(image: string): string {
+  const value = (image || '').trim();
+  if (!value) return `${import.meta.env.BASE_URL}images/food/dish-2.png`;
+  if (/^(https?:|data:|blob:)/i.test(value)) return value;
+  const clean = value.replace(/^\\/+/, '').replace(/^public\\//, '');
+  const base = import.meta.env.BASE_URL;
+  return clean.startsWith(base) ? clean : `${base}${clean}`;
+}
+
 export function formatPrice(price: number): string {
   if (price <= 0) return 'Price pending';
   return new Intl.NumberFormat('en-ZA', {
