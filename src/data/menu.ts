@@ -11,18 +11,32 @@ export interface MenuItem {
 
 export function resolveMenuImage(image: string): string {
   const value = (image || '').trim();
-  if (!value) return `${import.meta.env.BASE_URL}images/food/dish-2.png`;
-  if (/^(https?:|data:|blob:)/i.test(value)) return value;
-
   const base = import.meta.env.BASE_URL;
   const basePath = base.replace(/^\/+|\/+$/g, '');
-  let clean = value.replace(/^\/+/, '').replace(/^public\/+/, '');
+  if (!value) return `${base}images/food/dish-2.png`;
 
+  // Preserve data/blob and external image URLs, but repair old same-site URLs
+  // that were saved without this GitHub Pages repository's /1/ base path.
+  if (/^(https?:)/i.test(value)) {
+    try {
+      const url = new URL(value);
+      if (typeof window !== 'undefined' && url.origin === window.location.origin &&
+          basePath && !url.pathname.replace(/^\/+/, '').startsWith(`${basePath}/`) &&
+          url.pathname.startsWith('/images/')) {
+        return `${base}${url.pathname.replace(/^\/+/, '')}${url.search}${url.hash}`;
+      }
+    } catch {
+      return value;
+    }
+    return value;
+  }
+  if (/^(data:|blob:)/i.test(value)) return value;
+
+  const clean = value.replace(/^\/+/, '').replace(/^public\/+/, '');
   // Keep paths that already include this Vite base path from being prefixed twice.
   if (basePath && (clean === basePath || clean.startsWith(`${basePath}/`))) {
     return `/${clean}`;
   }
-
   return `${base}${clean}`;
 }
 
