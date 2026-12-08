@@ -16,7 +16,13 @@ const CATALOG_KEY = 'asante_catalog';
 function readItems(): MenuItem[] {
   try {
     const saved = localStorage.getItem(CATALOG_KEY);
-    return saved ? (JSON.parse(saved) as MenuItem[]).map(item => ({ ...item, image: resolveMenuImage(item.image) })) : menuItems;
+    if (!saved) return menuItems;
+    const parsed: unknown = JSON.parse(saved);
+    if (!Array.isArray(parsed)) return menuItems;
+    return parsed.filter((item): item is MenuItem =>
+      !!item && typeof item === 'object' && typeof (item as MenuItem).id === 'string' &&
+      typeof (item as MenuItem).name === 'string'
+    ).map(item => ({ ...item, image: resolveMenuImage(item.image) }));
   } catch (error) {
     console.error('Could not read the saved demo menu; loading the starter menu instead.', error);
     return menuItems;
