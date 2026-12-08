@@ -5,9 +5,9 @@ import { useCatalog } from '../../contexts/CatalogContext';
 import { useCart } from '../../contexts/CartContext';
 
 const categories = [
-  { title: 'Seafood boils', category: 'Seafood Boils', image: '/images/food/seafood-boil-platter.png', detail: 'Big flavour, made for sharing' },
-  { title: 'Lobster platters', category: 'Lobster Platters', image: '/images/food/lobster-for-2.png', detail: 'A little taste of luxury' },
-  { title: 'Prawn favourites', category: 'Prawn Dishes', image: '/images/food/prawn-mac-n-cheese.png', detail: 'Comfort food with a kick' },
+  { title: 'Seafood boils', category: 'Seafood Boils', image: `${import.meta.env.BASE_URL}images/food/seafood-boil-platter.png`, detail: 'Big flavour, made for sharing' },
+  { title: 'Lobster platters', category: 'Lobster Platters', image: `${import.meta.env.BASE_URL}images/food/lobster-for-2.png`, detail: 'A little taste of luxury' },
+  { title: 'Prawn favourites', category: 'Prawn Dishes', image: `${import.meta.env.BASE_URL}images/food/prawn-mac-n-cheese.png`, detail: 'Comfort food with a kick' },
 ];
 
 export default function Home() {
