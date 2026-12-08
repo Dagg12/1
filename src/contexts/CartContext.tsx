@@ -19,15 +19,25 @@ interface CartContextType {
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
+function readCart(): CartItem[] {
+  try {
+    const saved = localStorage.getItem('asante_cart');
+    if (!saved) return [];
+    const parsed: unknown = JSON.parse(saved);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter((entry): entry is CartItem =>
+      !!entry && typeof entry === 'object' &&
+      !!(entry as CartItem).item && typeof (entry as CartItem).item.id === 'string' &&
+      Number.isFinite((entry as CartItem).quantity) && (entry as CartItem).quantity > 0
+    );
+  } catch (error) {
+    console.error('Could not read saved cart; starting with an empty cart.', error);
+    return [];
+  }
+}
+
 export function CartProvider({ children }: { children: ReactNode }) {
-  const [items, setItems] = useState<CartItem[]>(() => {
-    try {
-      const saved = localStorage.getItem('asante_cart');
-      return saved ? JSON.parse(saved) : [];
-    } catch {
-      return [];
-    }
-  });
+  const [items, setItems] = useState<CartItem[]>(readCart);
 
   useEffect(() => {
     localStorage.setItem('asante_cart', JSON.stringify(items));
