@@ -26,13 +26,12 @@ import Register from './pages/Register';
 
 function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <AuthProvider>
         <CartProvider>
           <OrderProvider>
             <CatalogProvider>
               <Routes>
-                {/* Public / Customer */}
                 <Route element={<CustomerLayout />}>
                   <Route path="/" element={<Home />} />
                   <Route path="/menu" element={<Menu />} />
@@ -43,12 +42,8 @@ function App() {
                   <Route path="/orders" element={<MyOrders />} />
                   <Route path="/account" element={<Account />} />
                 </Route>
-
-                {/* Auth */}
                 <Route path="/login" element={<Login />} />
                 <Route path="/register" element={<Register />} />
-
-                {/* Admin */}
                 <Route path="/admin" element={<AdminLayout />}>
                   <Route index element={<AdminDashboard />} />
                   <Route path="orders" element={<AdminOrders />} />
@@ -57,13 +52,10 @@ function App() {
                   <Route path="customers" element={<AdminCustomers />} />
                   <Route path="settings" element={<AdminSettings />} />
                 </Route>
-
-                {/* Driver */}
                 <Route path="/driver" element={<DriverLayout />}>
                   <Route index element={<DriverDashboard />} />
                   <Route path="orders" element={<DriverOrders />} />
                 </Route>
-
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>
             </CatalogProvider>
