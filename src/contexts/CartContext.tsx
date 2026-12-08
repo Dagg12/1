@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, useEffect } from 'react';
 import type { ReactNode } from 'react';
+import { resolveMenuImage } from '../data/menu';
 import type { MenuItem } from '../data/menu';
 
 export interface CartItem {
@@ -29,7 +30,10 @@ function readCart(): CartItem[] {
       !!entry && typeof entry === 'object' &&
       !!(entry as CartItem).item && typeof (entry as CartItem).item.id === 'string' &&
       Number.isFinite((entry as CartItem).quantity) && (entry as CartItem).quantity > 0
-    );
+    ).map(entry => ({
+      ...entry,
+      item: { ...entry.item, image: resolveMenuImage(entry.item.image) },
+    }));
   } catch (error) {
     console.error('Could not read saved cart; starting with an empty cart.', error);
     return [];
@@ -44,12 +48,13 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, [items]);
 
   const addItem = (item: MenuItem, qty = 1) => {
+    const normalizedItem = { ...item, image: resolveMenuImage(item.image) };
     setItems(prev => {
-      const existing = prev.find(i => i.item.id === item.id);
+      const existing = prev.find(i => i.item.id === normalizedItem.id);
       if (existing) {
-        return prev.map(i => i.item.id === item.id ? { ...i, quantity: i.quantity + qty } : i);
+        return prev.map(i => i.item.id === normalizedItem.id ? { ...i, item: normalizedItem, quantity: i.quantity + qty } : i);
       }
-      return [...prev, { item, quantity: qty }];
+      return [...prev, { item: normalizedItem, quantity: qty }];
     });
   };
 
