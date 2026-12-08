@@ -2,12 +2,12 @@ import { useMemo, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Check, Edit3, Eye, EyeOff, Plus, Search, Trash2, Utensils } from 'lucide-react';
 import { useCatalog } from '../../contexts/CatalogContext';
-import { formatPrice } from '../../data/menu';
+import { formatPrice, resolveMenuImage } from '../../data/menu';
 import type { MenuItem } from '../../data/menu';
 
 type StockFilter = 'all' | 'available' | 'paused';
 
-const blankForm = { name: '', description: '', category: 'Seafood Boils', image: '/images/food/dish-2.png', price: '0' };
+const blankForm = { name: '', description: '', category: 'Seafood Boils', image: `${import.meta.env.BASE_URL}images/food/dish-2.png`, price: '0' };
 
 export default function AdminProducts() {
   const { items, saveItem, deleteItem, toggleAvailability } = useCatalog();
@@ -70,7 +70,7 @@ export default function AdminProducts() {
             <label className="text-sm font-semibold">Dish name<input required value={formValues.name} onChange={event => setFormValues({ ...formValues, name: event.target.value })} className="mt-2 w-full rounded-xl border border-gray-200 px-3 py-2.5 font-normal outline-none focus:border-brand-orange" /></label>
             <label className="text-sm font-semibold">Category<select value={formValues.category} onChange={event => setFormValues({ ...formValues, category: event.target.value })} className="mt-2 w-full rounded-xl border border-gray-200 bg-white px-3 py-2.5 font-normal outline-none focus:border-brand-orange">{['Seafood Boils', 'Lobster Platters', 'Prawn Dishes', 'Specials'].map(category => <option key={category}>{category}</option>)}</select></label>
             <label className="text-sm font-semibold sm:col-span-2">Description<textarea required rows={2} value={formValues.description} onChange={event => setFormValues({ ...formValues, description: event.target.value })} className="mt-2 w-full resize-y rounded-xl border border-gray-200 px-3 py-2.5 font-normal outline-none focus:border-brand-orange" /></label>
-            <label className="text-sm font-semibold">Image URL / path<input required value={formValues.image} onChange={event => setFormValues({ ...formValues, image: event.target.value })} className="mt-2 w-full rounded-xl border border-gray-200 px-3 py-2.5 font-normal outline-none focus:border-brand-orange" placeholder="/images/food/dish-2.png" /></label>
+            <label className="text-sm font-semibold">Image URL / path<input required value={formValues.image} onChange={event => setFormValues({ ...formValues, image: event.target.value })} className="mt-2 w-full rounded-xl border border-gray-200 px-3 py-2.5 font-normal outline-none focus:border-brand-orange" placeholder="/1/images/food/dish-2.png" /></label>
             <label className="text-sm font-semibold">Price (ZAR)<input type="number" min="0" step="0.01" value={formValues.price} onChange={event => setFormValues({ ...formValues, price: event.target.value })} className="mt-2 w-full rounded-xl border border-gray-200 px-3 py-2.5 font-normal outline-none focus:border-brand-orange" /></label>
           </div>
           <div className="mt-5 flex justify-end gap-2"><button type="button" onClick={() => setFormOpen(false)} className="rounded-full border border-gray-200 px-4 py-2.5 text-sm font-semibold">Cancel</button><button type="submit" className="rounded-full bg-brand-charcoal px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-orange">{editing ? 'Save changes' : 'Add to menu'}</button></div>
@@ -85,7 +85,7 @@ export default function AdminProducts() {
         <div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {filteredItems.map(item => (
             <article key={item.id} className={`overflow-hidden rounded-2xl border ${item.available ? 'border-gray-100' : 'border-gray-200 opacity-75'}`}>
-              <div className="relative"><img src={item.image} alt={item.name} className="aspect-[16/9] w-full bg-gray-100 object-cover" /><span className={`absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-bold ${item.available ? 'bg-green-600 text-white' : 'bg-gray-800 text-white'}`}>{item.available ? 'Available' : 'Paused'}</span></div>
+              <div className="relative"><img src={resolveMenuImage(item.image)} alt={item.name} className="aspect-[16/9] w-full bg-gray-100 object-cover" /><span className={`absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-bold ${item.available ? 'bg-green-600 text-white' : 'bg-gray-800 text-white'}`}>{item.available ? 'Available' : 'Paused'}</span></div>
               <div className="p-4">
                 <p className="text-xs font-bold uppercase tracking-wide text-brand-orange">{item.category}</p><h2 className="mt-1 font-display text-lg font-bold">{item.name}</h2><p className="mt-2 line-clamp-2 min-h-10 text-sm leading-5 text-gray-500">{item.description}</p>
                 <div className="mt-4 flex items-center justify-between border-t border-gray-100 pt-3"><span className="text-sm font-bold">{formatPrice(item.price)}</span><span className="text-xs text-gray-400">{item.featured ? 'Featured' : 'Standard item'}</span></div>
