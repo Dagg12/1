@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { categories, formatPrice } from '../../data/menu';
+import { categories, formatPrice, resolveMenuImage } from '../../data/menu';
 import { useCatalog } from '../../contexts/CatalogContext';
 import { useCart } from '../../contexts/CartContext';
 import { Plus, Minus, Search } from 'lucide-react';
