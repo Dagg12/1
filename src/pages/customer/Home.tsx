@@ -110,7 +110,7 @@ export default function Home() {
             {featured.map(item => (
               <article key={item.id} className="overflow-hidden rounded-3xl border border-gray-100 bg-[#fbf8f3] transition hover:-translate-y-1 hover:shadow-xl">
                 <Link to="/menu" className="block overflow-hidden">
-                  <img src={item.image} alt={item.name} className="aspect-[4/3] w-full object-cover transition duration-500 hover:scale-105" />
+                  <img src={resolveMenuImage(item.image)} alt={item.name} className="aspect-[4/3] w-full object-cover transition duration-500 hover:scale-105" />
                 </Link>
                 <div className="p-5">
                   <p className="text-xs font-bold uppercase tracking-[.15em] text-brand-orange">{item.category}</p>
