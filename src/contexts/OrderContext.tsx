@@ -93,7 +93,12 @@ const demoOrders: Order[] = [
 function readOrders(): Order[] {
   try {
     const saved = localStorage.getItem(ORDERS_KEY);
-    return saved ? JSON.parse(saved) as Order[] : demoOrders;
+    if (!saved) return demoOrders;
+    const parsed: unknown = JSON.parse(saved);
+    return Array.isArray(parsed) ? parsed.filter((order): order is Order =>
+      !!order && typeof order === 'object' && typeof (order as Order).id === 'string' &&
+      Array.isArray((order as Order).items)
+    ) : demoOrders;
   } catch (error) {
     console.error('Could not read saved demo orders; loading sample orders instead.', error);
     return demoOrders;
