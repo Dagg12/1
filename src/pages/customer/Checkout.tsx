@@ -5,7 +5,7 @@ import type { FormEvent } from 'react';
 import { useAuth } from '../../contexts/AuthContext';
 import { useCart } from '../../contexts/CartContext';
 import { useOrders } from '../../contexts/OrderContext';
-import { formatPrice } from '../../data/menu';
+import { formatPrice, resolveMenuImage } from '../../data/menu';
 
 export default function Checkout() {
   const { user } = useAuth();
@@ -38,7 +38,7 @@ export default function Checkout() {
       items: items.map(({ item, quantity }) => ({
         id: item.id,
         name: item.name,
-        image: item.image,
+        image: resolveMenuImage(item.image),
         quantity,
         price: item.price,
       })),
@@ -97,7 +97,7 @@ export default function Checkout() {
           <div className="mt-5 space-y-4 border-y border-gray-100 py-4">
             {items.map(({ item, quantity }) => (
               <div key={item.id} className="flex gap-3">
-                <img src={item.image} alt="" className="h-14 w-14 rounded-lg object-cover" />
+                <img src={resolveMenuImage(item.image)} alt="" className="h-14 w-14 rounded-lg object-cover" />
                 <div className="min-w-0 flex-1"><p className="text-sm font-semibold">{item.name}</p><p className="mt-1 text-xs text-gray-500">Qty {quantity}</p></div>
                 <span className="text-xs font-semibold text-gray-500">{formatPrice(item.price * quantity)}</span>
               </div>
