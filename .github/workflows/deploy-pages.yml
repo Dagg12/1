@@ -31,7 +31,10 @@ jobs:
         run: npm ci
 
       - name: Build production site
-        run: npm run build
+        run: |
+          npm run build
+          # GitHub Pages needs a fallback for React Router routes such as /1/admin.
+          cp dist/index.html dist/404.html
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
