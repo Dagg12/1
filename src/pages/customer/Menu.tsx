@@ -64,7 +64,29 @@ export default function Menu() {
         {filtered.map(item => (
           <div key={item.id} className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition">
             <div className="aspect-[4/3] bg-gray-100">
-              <img src={resolveMenuImage(item.image)} alt={item.name} className="w-full h-full object-cover" />
+              <img
+                src={resolveMenuImage(item.image)}
+                alt={item.name}
+                className="w-full h-full object-cover"
+                onError={event => {
+                  const image = event.currentTarget;
+                  const filename = item.image.split('/').pop()?.split('?')[0];
+                  const repositoryImages = [
+                    'dish-2.png',
+                    'dish-hero.png',
+                    'large-platter-1.png',
+                    'lobster-for-1.png',
+                    'lobster-for-2.png',
+                    'prawn-mac-n-cheese.png',
+                    'seafood-boil-platter.png',
+                  ];
+
+                  if (filename && repositoryImages.includes(filename) && !image.dataset.fallbackAttempted) {
+                    image.dataset.fallbackAttempted = 'true';
+                    image.src = `https://raw.githubusercontent.com/Dagg12/1/main/public/images/food/${filename}`;
+                  }
+                }}
+              />
             </div>
             <div className="p-5">
               <div className="text-xs text-brand-orange font-medium mb-1">{item.category}</div>
